@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>construtor teste</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Construtor de Livro Didático Digital</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Baskerville, serif;
+            font-size: 22px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 22px;
+            background: url('https://st5.depositphotos.com/1032577/66413/i/450/depositphotos_664139922-stock-photo-bright-paper-white-paper-texture.jpg') repeat;
+        }
+
+        #menu-lateral {
+            flex: 1;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            width: 280px;
+        }
+
+        #editor {
+            flex: 3;
+            margin-left: 320px;
+            overflow-y: auto;
+            width: calc(100% - 320px);
+        }
+
+        h1 {
+            position: relative;
+            text-align: justify;
+            color: white;
+            font-size: 42px;
+            font-weight: bold;
+            display: flex;
+            align-items: justified;
+            justify-content: justified;
+            height: 150px;
+            padding: 20px;
+            background: url("https://picsum.photos/1200/300") no-repeat center center;
+            background-size: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+        }
+
+        h2 {
+            color: #8B0000;
+            font-size: 30px;
+        }
+      h2 + p:first-letter{
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.9;
+  padding-right: 10px;
+  padding-left: 2px;
+  font-weight: bold;
+  color: #8B0000;
+  font-family: "Baskerville";
+}
+      
+
+        .btn {
+            display: block;
+            padding: 10px 20px;
+            margin: 10px 0;
+            background-color: #007BFF;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .media-element {
+            margin: 10px 0;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .inserido {
+            text-align: justify;
+        }
+    
+      
+
+        .hidden {
+            display: none;
+        }
+
+        [contenteditable="true"] {
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            padding-top: 25px;
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+        }
+
+        .popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1001;
+            width: 90%;
+            max-width: 560px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .popup input[type="text"], .popup textarea, .popup select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .dica-destacada {
+            background: url('https://img.freepik.com/fotos-premium/fundo-quadrado-de-papel-pastel-marrom-claro_696657-18774.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: monospace;
+            font-size: 20px;
+            color: #f2f0f0;
+            margin: 15px 0;
+        }
+
+        .pergunta-direta {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e8f0fe;
+            border-left: 6px solid #003366;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .papel-resposta {
+            display: block;
+            width: 90%;
+            height: 150px;
+            padding: 10px 15px;
+            font-family: 'Baskerville';
+            font-size: 20px;
+            line-height: 40px;
+            border: none;
+            outline: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                #fffdf5,
+                #fffdf5 39px,
+                #e0dccc 40px
+            );
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            resize: none;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        /* Estilo dos quizzes (mesmo visual didático) */
+        .quiz-card {
+            margin: 18px 0;
+            padding: 14px;
+            border-radius: 8px;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e6e2de;
+        }
+
+        .quiz-header {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #003366;
+            font-size: 18px;
+        }
+
+        .quiz-enunciado {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .quiz-image {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .option-label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .option-input {
+            margin-right: 10px;
+        }
+
+        .option-label.correct {
+            background-color: #dff0d8;
+            border-color: #c3e6cb;
+        }
+
+        .option-label.incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .quiz-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quiz-result {
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .small-muted {
+            font-size: 20px;
+            color: #666;
+        }
+
+        /* forms inside popup */
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 720px) {
+            #editor { margin-left: 20px; width: auto; }
+            #menu-lateral { position: relative; width: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+
+    <div id="menu-lateral">
+        <div class="btn" onclick="abrirInsercao('tituloPopup')">Título</div>
+        <div class="btn" onclick="abrirInsercao('subtituloPopup')">Subtítulo</div>
+        <div class="btn" onclick="abrirInsercao('textoPopup')">Texto</div>
+        <div class="btn" onclick="abrirInsercao('imagemPopup')">Imagem</div>
+        <div class="btn" onclick="abrirInsercao('videoPopup')">Vídeo</div>
+        <div class="btn" onclick="abrirInsercao('dicaPopup')">Dica Destacada</div>
+        <div class="btn" onclick="abrirInsercao('perguntaPopup')">Pergunta Direta</div>
+        <div class="btn" onclick="abrirInsercao('quizPopup')">Questionário (M.E)</div>
+        <div class="btn" onclick="abrirInsercao('elementoPopup')">Embed</div>
+        <div class="btn" onclick="baixarCodigoHTML()">Baixar</div>
+        <div style="margin-top:10px;">
+            <button class="btn" onclick="limparLocalStorage()" style="background:#6c757d">Limpar respostas salvas</button>
+        </div>
+    </div>
+
+    <div id="editor">
+        <div id="viewer">
+            <h2></h2>
+            <div id="visualizacao" contenteditable="true"></div>
+        </div>
+    </div>
+
+    <!-- POPUPS -->
+    <div class="overlay" id="tituloPopup">
+        <div class="popup">
+            <h2>Inserir Título</h2>
+            <input type="text" placeholder="Título" id="tituloInput"><br>
+            <input type="text" placeholder="Link da imagem de fundo (opcional)" id="tituloBgInput">
+            <div style="margin-top:12px;">
+                <button class="btn" onclick="inserirTitulo()">Inserir</button>
+                <button class="btn" onclick="fecharInsercao('tituloPopup')">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="subtituloPopup">
+        <div class="popup">
+            <h2>Inserir Subtítulo</h2>
+            <input type="text" placeholder="Subtítulo" id="subtituloInput"><br>
+            <button class="btn" onclick="inserirSubtitulo()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('subtituloPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="textoPopup">
+        <div class="popup">
+            <h2>Inserir Texto</h2>
+            <textarea rows="5" id="textoInput"></textarea>
+            <button class="btn" onclick="inserirTexto()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('textoPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="imagemPopup">
+        <div class="popup">
+            <h2>Inserir Imagem</h2>
+            <input type="text" placeholder="Link da imagem" id="imagemInput">
+            <button class="btn" onclick="inserirImagem()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('imagemPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="videoPopup">
+        <div class="popup">
+            <h2>Inserir Vídeo</h2>
+            <input type="text" placeholder="Link do YouTube" id="videoInput">
+            <button class="btn" onclick="inserirVideo()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('videoPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="dicaPopup">
+        <div class="popup">
+            <h2>Inserir Dica</h2>
+            <textarea rows="5" id="dicaInput"></textarea>
+            <button class="btn" onclick="inserirDica()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('dicaPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Pergunta Direta -->
+    <div class="overlay" id="perguntaPopup">
+        <div class="popup">
+            <h2>Inserir Pergunta Direta</h2>
+            <textarea rows="3" id="perguntaInput" placeholder="Digite a pergunta..."></textarea>
+            <div style="margin-top:12px;">
+                <button class="btn" onclick="inserirPerguntaDireta()">Inserir Pergunta</button>
+                <button class="btn" onclick="fecharInsercao('perguntaPopup')">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz popup (Múltipla escolha) -->
+    <div class="overlay" id="quizPopup">
+        <div class="popup">
+            <h2>Criar pergunta de múltipla escolha</h2>
+
+            <label>Enunciado (opcional):</label>
+            <input type="text" id="quizEnunciado" placeholder="Ex: Atente ao texto abaixo...">
+
+            <label>URL da Imagem (opcional):</label>
+            <input type="text" id="quizImageUrl" placeholder="https://...">
+
+            <label>Pergunta:</label>
+            <input type="text" id="quizPergunta" placeholder="Digite a pergunta" required>
+
+            <div class="two-cols">
+                <div>
+                    <label>Opção A:</label>
+                    <input type="text" id="quizOpt1" placeholder="Opção 1">
+                </div>
+                <div>
+                    <label>Opção B:</label>
+                    <input type="text" id="quizOpt2" placeholder="Opção 2">
+                </div>
+                <div>
+                    <label>Opção C:</label>
+                    <input type="text" id="quizOpt3" placeholder="Opção 3">
+                </div>
+                <div>
+                    <label>Opção D:</label>
+                    <input type="text" id="quizOpt4" placeholder="Opção 4">
+                </div>
+            </div>
+
+            <label>Resposta correta:</label>
+            <select id="quizCorrect">
+                <option value="1">Opção A</option>
+                <option value="2">Opção B</option>
+                <option value="3">Opção C</option>
+                <option value="4">Opção D</option>
+            </select>
+
+            <div style="margin-top:12px;">
+                <button class="btn" onclick="inserirQuiz()">Inserir Pergunta de Quiz</button>
+                <button class="btn" onclick="fecharInsercao('quizPopup')">Fechar</button>
+            </div>
+            <p class="small-muted" style="margin-top:10px;">Cada pergunta é independente — possui botão "Verificar" próprio e salva a resposta localmente.</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="elementoPopup">
+        <div class="popup">
+            <h2>Inserir Elemento HTML</h2>
+            <textarea rows="5" id="elementoInput"></textarea>
+            <button class="btn" onclick="inserirElemento()">Inserir</button>
+            <button class="btn" onclick="fecharInsercao('elementoPopup')">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        /* helpers de popup */
+        function abrirInsercao(id){ document.getElementById(id).style.display='block'; }
+        function fecharInsercao(id){ document.getElementById(id).style.display='none'; }
+
+        /* Inserções básicas (mantidas) */
+        function inserirTitulo(){
+            const t=document.getElementById('tituloInput').value;
+            const bg=document.getElementById('tituloBgInput').value;
+            const v=document.getElementById('visualizacao');
+            const el=document.createElement('h1');
+            el.textContent=t;
+            if(bg) el.style.background=`url('${bg}') center/cover no-repeat`;
+            v.appendChild(el);
+            fecharInsercao('tituloPopup');
+        }
+
+        function inserirSubtitulo(){
+            const t=document.getElementById('subtituloInput').value;
+            const el=document.createElement('h2');
+            el.textContent=t;
+            document.getElementById('visualizacao').appendChild(el);
+            fecharInsercao('subtituloPopup');
+        }
+
+        function inserirTexto(){
+            const t=document.getElementById('textoInput').value;
+            const p=document.createElement('p');
+            p.textContent=t;
+            document.getElementById('visualizacao').appendChild(p);
+            fecharInsercao('textoPopup');
+        }
+
+        function inserirImagem(){
+            const url=document.getElementById('imagemInput').value;
+            const img=document.createElement('img');
+            img.src=url;
+            img.className='media-element';
+            document.getElementById('visualizacao').appendChild(img);
+            fecharInsercao('imagemPopup');
+        }
+
+        function inserirVideo(){
+            const v=document.getElementById('videoInput').value;
+            const div=document.createElement('div');
+            div.className='video-container';
+            const iframe=document.createElement('iframe');
+            let embed=v;
+            if(v.includes('watch?v=')) embed=v.replace('watch?v=','embed/');
+            if(v.includes('youtu.be/')) embed=v.replace('youtu.be/','www.youtube.com/embed/');
+            iframe.src=embed;
+            iframe.allowFullscreen=true;
+            div.appendChild(iframe);
+            document.getElementById('visualizacao').appendChild(div);
+            fecharInsercao('videoPopup');
+        }
+
+        function inserirDica(){
+            const d=document.getElementById('dicaInput').value;
+            const div=document.createElement('div');
+            div.className='dica-destacada';
+            div.textContent=d;
+            document.getElementById('visualizacao').appendChild(div);
+            fecharInsercao('dicaPopup');
+        }
+
+        // Pergunta Direta (mantida)
+        function inserirPerguntaDireta(){
+            const pergunta=document.getElementById('perguntaInput').value;
+            const container=document.createElement('div');
+            container.className='inserido';
+
+            const titulo=document.createElement('div');
+            titulo.className='pergunta-direta';
+            titulo.textContent=pergunta;
+
+            const chave='resposta_'+btoa(pergunta+'_'+Date.now());
+            const resposta=document.createElement('textarea');
+            resposta.className='papel-resposta';
+            resposta.setAttribute('data-chave',chave);
+
+            const salvo=localStorage.getItem(chave);
+            if(salvo) resposta.value=salvo;
+
+            resposta.addEventListener('input',()=>localStorage.setItem(chave,resposta.value));
+
+            container.appendChild(titulo);
+            container.appendChild(resposta);
+            document.getElementById('visualizacao').appendChild(container);
+            fecharInsercao('perguntaPopup');
+        }
+
+        function inserirElemento(){
+            const html=document.getElementById('elementoInput').value;
+            const div=document.createElement('div');
+            div.innerHTML=html;
+            document.getElementById('visualizacao').appendChild(div);
+            fecharInsercao('elementoPopup');
+        }
+
+        /* Limpar localStorage - só as chaves criadas por este app (prefixos) */
+        function limparLocalStorage(){
+            if(!confirm('Deseja realmente apagar todas as respostas salvas (isso afetará perguntas diretas e quizzes)?')) return;
+            const keys = Object.keys(localStorage);
+            keys.forEach(k=>{
+                if(k.startsWith('resposta_') || k.startsWith('quiz_answer_')) localStorage.removeItem(k);
+            });
+            alert('Respostas apagadas.');
+        }
+
+        /* ---------- QUIZ: inserir pergunta como QUIZ independente ---------- */
+        function inserirQuiz(){
+            const enunciado = document.getElementById('quizEnunciado').value.trim();
+            const imageUrl = document.getElementById('quizImageUrl').value.trim();
+            const pergunta = document.getElementById('quizPergunta').value.trim();
+            const opt1 = document.getElementById('quizOpt1').value.trim() || 'Opção A';
+            const opt2 = document.getElementById('quizOpt2').value.trim() || 'Opção B';
+            const opt3 = document.getElementById('quizOpt3').value.trim() || 'Opção C';
+            const opt4 = document.getElementById('quizOpt4').value.trim() || 'Opção D';
+            const correct = document.getElementById('quizCorrect').value;
+
+            if(!pergunta) { alert('Digite a pergunta.'); return; }
+
+            // id único do quiz
+            const quizId = 'quiz_' + btoa(pergunta + '_' + Date.now());
+
+            // montar HTML do quiz (mesmo estilo didático)
+            const container = document.createElement('div');
+            container.className = 'quiz-card';
+            container.setAttribute('data-quiz-id', quizId);
+
+            let html = '';
+            if(enunciado) html += `<div class="quiz-enunciado">${escapeHtml(enunciado)}</div>`;
+            html += `<div class="quiz-header">Pergunta</div>`;
+            html += `<div class="quiz-pergunta">${escapeHtml(pergunta)}</div>`;
+            if(imageUrl) html += `<img class="quiz-image" src="${escapeAttr(imageUrl)}" alt="Imagem da pergunta">`;
+
+            // opções: cada input name único para não colidir
+            const name = quizId + '_name';
+            html += `<div class="quiz-options">`;
+            html += optionHtml(name, 1, opt1, correct === '1');
+            html += optionHtml(name, 2, opt2, correct === '2');
+            html += optionHtml(name, 3, opt3, correct === '3');
+            html += optionHtml(name, 4, opt4, correct === '4');
+            html += `</div>`;
+
+            // ações: verificar, resultado
+            html += `<div class="quiz-actions">
+                        <button class="btn" onclick="verificarQuiz(this)" data-quiz-id="${quizId}">Verificar</button>
+                        <div class="quiz-result" data-result-for="${quizId}"></div>
+                     </div>
+                     <div class="small-muted">Resposta salva automaticamente neste dispositivo.</div>`;
+
+            container.innerHTML = html;
+            document.getElementById('visualizacao').appendChild(container);
+
+            // ao inserir, atribuir atributos data-chave nas inputs e recuperar estado salvo
+            const radios = container.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                const key = 'quiz_answer_' + quizId;
+                radio.setAttribute('data-storage-key', key);
+                radio.addEventListener('change', (e) => {
+                    localStorage.setItem(key, e.target.value);
+                });
+            });
+
+            // restaurar seleção salva se existir
+            const saved = localStorage.getItem('quiz_answer_' + quizId);
+            if(saved){
+                const toCheck = container.querySelector(`input[type="radio"][value="${saved}"]`);
+                if(toCheck) toCheck.checked = true;
+            }
+
+            // fechar popup e limpar campos
+            fecharInsercao('quizPopup');
+            document.getElementById('quizEnunciado').value = '';
+            document.getElementById('quizImageUrl').value = '';
+            document.getElementById('quizPergunta').value = '';
+            document.getElementById('quizOpt1').value = '';
+            document.getElementById('quizOpt2').value = '';
+            document.getElementById('quizOpt3').value = '';
+            document.getElementById('quizOpt4').value = '';
+            document.getElementById('quizCorrect').value = '1';
+        }
+
+        /* Gera HTML de cada opção, marcando data-correct quando necessário */
+        function optionHtml(name, index, text, isCorrect){
+            const val = String(index);
+            const mark = isCorrect ? 'data-correct="true"' : '';
+            // usamos label clicável e input radio
+            return `<label class="option-label" data-option-for="${name}">
+                        <input class="option-input" type="radio" name="${name}" value="${val}" ${mark}>
+                        <span>${escapeHtml(text)}</span>
+                    </label>`;
+        }
+
+        /* Função de verificação acionada pelo botão dentro do quiz (independente) */
+        function verificarQuiz(btn){
+            const quizId = btn.getAttribute('data-quiz-id');
+            const container = btn.closest('.quiz-card');
+            if(!container) return;
+            const radios = container.querySelectorAll('input[type="radio"]');
+            const resultBox = container.querySelector(`.quiz-result[data-result-for="${quizId}"]`);
+            // limpar classes
+            container.querySelectorAll('.option-label').forEach(l => l.classList.remove('correct','incorrect'));
+
+            // marcar corretas e verificar seleção do usuário
+            let correctRadio = null;
+            radios.forEach(r=>{
+                if(r.hasAttribute('data-correct')) correctRadio = r;
+            });
+
+            const selected = container.querySelector('input[type="radio"]:checked');
+            if(!selected){
+                resultBox.textContent = 'Escolha uma opção antes de verificar.';
+                return;
+            }
+
+            // aplicar feedback visual apenas às labels correspondentes
+            if(correctRadio){
+                const correctLabel = correctRadio.closest('.option-label');
+                if(correctLabel) correctLabel.classList.add('correct');
+            }
+            const selectedLabel = selected.closest('.option-label');
+            if(selectedLabel && !selected.hasAttribute('data-correct')) selectedLabel.classList.add('incorrect');
+
+            // salvar seleção (já salvo no evento change também) e mostrar resultado textual
+            const key = 'quiz_answer_' + quizId;
+            localStorage.setItem(key, selected.value);
+            const acerto = selected.hasAttribute('data-correct') ? 1 : 0;
+            resultBox.textContent = acerto ? 'Resposta correta ✓' : 'Resposta incorreta ✗';
+        }
+
+        /* Ao carregar a página, restaurar respostas salvas em quizzes já inseridos (se houver) */
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.quiz-card').forEach(container => {
+                const quizId = container.getAttribute('data-quiz-id');
+                if(!quizId) return;
+                const key = 'quiz_answer_' + quizId;
+                const saved = localStorage.getItem(key);
+                if(saved){
+                    const r = container.querySelector(`input[type="radio"][value="${saved}"]`);
+                    if(r) r.checked = true;
+                }
+            });
+        });
+
+        /* Funções utilitárias para escapar conteúdo ao inserir no DOM via innerHTML */
+        function escapeHtml(text){
+            if(!text) return '';
+            return text.replace(/[&<>"]/g, function(tag) {
+                const charsToReplace = {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;'
+                };
+                return charsToReplace[tag] || tag;
+            });
+        }
+        function escapeAttr(text){
+            return escapeHtml(text).replace(/'/g,"&#39;");
+        }
+
+        /* ---------- EXPORTAR para HTML (mantendo comportamento de salvar/restaurar e quizzes independentes) ---------- */
+        function baixarCodigoHTML() {
+            const viewer = document.getElementById('viewer');
+            const viewerClone = viewer.cloneNode(true);
+
+            // remove editabilidade
+            const elementosEditaveis = viewerClone.querySelectorAll('[contenteditable="true"]');
+            elementosEditaveis.forEach(element => element.removeAttribute('contenteditable'));
+
+            // Gerar o HTML final: inclui script que reata os comportamentos de quiz e restauração
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Conteúdo Gerado</title>
+                    <meta name="viewport" content="width=device-width, initial-scale=1">
+                    <style>
+                        body { font-family: Baskerville, serif; font-size: 20px; line-height: 1.6; margin: 10px; background: url('https://st5.depositphotos.com/1032577/66413/i/450/depositphotos_664139922-stock-photo-bright-paper-white-paper-texture.jpg') repeat; }
+                        h1 { text-align: justify; color: white; font-size: 42px; font-weight: bold; height: 150px; padding: 20px; background: url("https://picsum.photos/1200/300") no-repeat center center; background-size: cover; border-radius: 8px; margin: 10px 0; text-shadow: 2px 2px 6px rgba(0,0,0,0.7); }
+                        h2 { color: #8B0000; font-size: 30px; }
+                        h2 + p:first-letter{
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.9;
+  padding-right: 10px;
+  padding-left: 2px;
+  font-weight: bold;
+  color: #8B0000;
+  font-family: "Baskerville";
+}
+                        .dica-destacada { background: url('https://img.freepik.com/fotos-premium/fundo-quadrado-de-papel-pastel-marrom-claro_696657-18774.jpg') no-repeat center center; background-size: cover; padding: 25px; border-radius: 8px; font-weight: bold; font-family: monospace; font-size: 20px; color: #f2f0f0; margin: 15px 0; }
+                        .pergunta-direta { margin: 20px 0; padding: 15px; background-color: #e8f0fe; border-left: 6px solid #003366; border-radius: 6px; font-weight: bold; color: #003366; }
+                        .papel-resposta { display: block; width: 90%; height: 150px; padding: 10px 15px; font-family: 'Baskerville'; font-size: 20px; line-height: 40px; border: none; outline: none; background: repeating-linear-gradient(to bottom, #fffdf5, #fffdf5 39px, #e0dccc 40px); box-shadow: 0 0 10px rgba(0,0,0,0.1); resize: none; margin: 15px auto; border-radius: 8px; }
+                        img { max-width: 100%; height: auto; border-radius: 6px; }
+                        .video-container { position: relative; padding-bottom: 56.25%; height: 0; }
+                        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 6px; }
+
+                        /* quiz style (mesmo visual) */
+                        .quiz-card { margin: 18px 0; padding: 14px; border-radius: 8px; background: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border: 1px solid #e6e2de; }
+                        .quiz-header { font-weight: bold; margin-bottom: 8px; color: #003366; font-size: 18px; }
+                        .quiz-enunciado { font-size: 20px; margin-bottom: 8px; color: #222; }
+                        .quiz-image { max-width: 100%; height: auto; margin: 10px 0; border-radius: 6px; border: 1px solid #eee; }
+                        .option-label { display: block; margin: 8px 0; padding: 8px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; }
+                        .option-input { margin-right: 10px; }
+                        .option-label.correct { background-color: #dff0d8; border-color: #c3e6cb; }
+                        .option-label.incorrect { background-color: #f8d7da; border-color: #f5c6cb; }
+                        .quiz-actions { margin-top: 12px; display: flex; gap: 10px; align-items: center; }
+                        .quiz-result { font-weight: bold; margin-left: 8px; }
+                    </style>
+                </head>
+                <body>
+                    ${viewerClone.innerHTML}
+                    <script>
+                        /* Script embarcado para manter comportamento dos quizzes e perguntas diretas no arquivo exportado */
+                        (function(){
+                            // restaura respostas para Perguntas Diretas
+                            document.querySelectorAll('.papel-resposta').forEach(area=>{
+                                const chave = area.getAttribute('data-chave');
+                                if(chave && localStorage.getItem(chave)) area.value = localStorage.getItem(chave);
+                                area.addEventListener('input', ()=> {
+                                    if(chave) localStorage.setItem(chave, area.value);
+                                });
+                            });
+
+                            // para cada quiz-card, restaurar seleção salva e adicionar listeners
+                            document.querySelectorAll('.quiz-card').forEach(container=>{
+                                const quizId = container.getAttribute('data-quiz-id');
+                                if(!quizId) return;
+                                const key = 'quiz_answer_' + quizId;
+                                // associa listener de change e restaura se necessário
+                                const radios = container.querySelectorAll('input[type="radio"]');
+                                radios.forEach(r=>{
+                                    r.addEventListener('change', (e)=> {
+                                        localStorage.setItem(key, e.target.value);
+                                    });
+                                });
+                                const saved = localStorage.getItem(key);
+                                if(saved){
+                                    const r = container.querySelector('input[type="radio"][value="'+saved+'"]');
+                                    if(r) r.checked = true;
+                                }
+                            });
+
+                            // função global para verificar quiz (será chamada pelo botão)
+                            window.verificarQuiz = function(btn){
+                                const container = btn.closest('.quiz-card');
+                                if(!container) return;
+                                const radios = container.querySelectorAll('input[type="radio"]');
+                                const quizId = container.getAttribute('data-quiz-id');
+                                const resultBox = container.querySelector('.quiz-result');
+                                container.querySelectorAll('.option-label').forEach(l=> l.classList.remove('correct','incorrect'));
+
+                                let correctRadio = null;
+                                radios.forEach(r=>{
+                                    if(r.hasAttribute('data-correct')) correctRadio = r;
+                                });
+
+                                const selected = container.querySelector('input[type="radio"]:checked');
+                                if(!selected){
+                                    if(resultBox) resultBox.textContent = 'Escolha uma opção antes de verificar.';
+                                    return;
+                                }
+
+                                if(correctRadio){
+                                    const correctLabel = correctRadio.closest('.option-label');
+                                    if(correctLabel) correctLabel.classList.add('correct');
+                                }
+                                const selectedLabel = selected.closest('.option-label');
+                                if(selectedLabel && !selected.hasAttribute('data-correct')) selectedLabel.classList.add('incorrect');
+
+                                const key = 'quiz_answer_' + quizId;
+                                localStorage.setItem(key, selected.value);
+                                const acerto = selected.hasAttribute('data-correct') ? 1 : 0;
+                                if(resultBox) resultBox.textContent = acerto ? 'Resposta correta ✓' : 'Resposta incorreta ✗';
+                            };
+                        })();
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'conteudo.html';
+            link.click();
+            setTimeout(()=> URL.revokeObjectURL(url), 5000);
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
